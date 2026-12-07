@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>แจ้งปัญหาหุ่นยนต์จ่ายยา</title>
+<meta name="theme-color" content="#8CB2D5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F9FC;--card:#fff;--bd:#E1EAF3;--tx:#12304A;--mu:#526B82;--pr:#8CB2D5;--pd:#2F5F8A;--sel:#12304A;--selt:#fff;--ac:#E8F0F8;--bad:#B42318;--badbg:#FDECEA;--ok:#0B6B46;--okbg:#E2F5EC;--warn:#8A5A00;--warnbg:#FFF3D6;--sans:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1620;--card:#112232;--bd:#213548;--tx:#E8F0F7;--mu:#9DB4C8;--pr:#8CB2D5;--pd:#8CB2D5;--sel:#8CB2D5;--selt:#0A1C2C;--ac:#17304A;--bad:#FF9A8B;--badbg:#3A1E1E;--ok:#6FD7A8;--okbg:#12362A;--warn:#F2C26B;--warnbg:#3A2E12;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 15px/1.55 var(--sans);background:var(--bg);color:var(--tx)}
+.hide{display:none!important}
+header{background:#8CB2D5;color:#12304A;padding:18px 16px 16px}
+header .k{color:#2F5F8A}header h1{font:700 20px/1.3 var(--sans);margin:2px 0 0}
+main{max-width:640px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-inset-bottom,0px))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:14px}
+.k{font-size:12.5px;color:var(--mu)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.l{display:block;font-size:15px;font-weight:600;margin:0 0 10px;padding:0}
+.req::after{content:" *";color:var(--bad)}
+.who{display:flex;gap:12px;align-items:center}.who img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--ac)}
+.who b{font-size:16px;display:block;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;min-height:46px;display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:14px;padding:8px 14px;cursor:pointer;background:var(--card);max-width:100%}
+.chips label:has(input:checked){background:var(--sel);border-color:var(--sel);color:var(--selt);font-weight:600}
+.chips label:has(input:checked)::before{content:"✓";margin-right:7px}
+.chips label:has(input:focus-visible){outline:3px solid var(--pd);outline-offset:2px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+textarea{width:100%;min-height:96px;border:1px solid var(--bd);border-radius:14px;padding:11px 14px;font:inherit;background:var(--card);color:var(--tx);resize:vertical}
+textarea:focus{outline:3px solid var(--pd);outline-offset:1px}
+.b{min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--pd);font:500 15px var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b:disabled{opacity:.55;cursor:not-allowed}.b:active{transform:scale(.98)}
+.b.p{background:var(--sel);border-color:var(--sel);color:var(--selt);font-weight:600}
+.w{width:100%}
+.fp{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fp>div{border:1px solid var(--bd);border-radius:12px;padding:6px 8px;font-size:12px;display:flex;gap:8px;align-items:center;max-width:100%}
+.fp img{width:48px;height:48px;object-fit:cover;border-radius:8px}.fp span{overflow-wrap:anywhere}
+.fp button{border:0;background:none;color:var(--bad);font-size:22px;cursor:pointer;min-width:40px;min-height:40px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--ac);color:var(--pd)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--bd)}
+.bar .b{max-width:608px;margin:0 auto;display:flex}
+dialog{border:0;padding:0;background:transparent;width:min(560px,calc(100% - 24px));color:var(--tx)}
+dialog::backdrop{background:rgba(8,20,32,.58)}
+dialog .c{margin:0;max-height:calc(100vh - 48px);overflow:auto}
+.rw{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}.rw:last-child{border:0}
+.rw .k{width:96px;flex:none;font-size:13.5px}.rw span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.row2{display:flex;gap:8px;margin-top:16px}.row2 .b{flex:1}.row2 .b.p{flex:2}
+.state{text-align:center;padding:48px 8px}
+.state .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font-size:30px;background:var(--ac);color:var(--pd)}
+.state.ok .ic{background:var(--okbg);color:var(--ok)}.state.err .ic{background:var(--badbg);color:var(--bad)}
+.state h2{font:700 20px/1.3 var(--sans);margin:0 0 6px}.state .no{font:700 24px/1.3 var(--sans);margin:6px 0 12px;letter-spacing:.02em}
+.note{border-radius:14px;padding:10px 14px;margin:12px 0;font-size:14px;text-align:left}
+.note.ok{background:var(--okbg);color:var(--ok)}.note.warn{background:var(--warnbg);color:var(--warn)}
+.spin{width:28px;height:28px;border:3px solid var(--bd);border-top-color:var(--pd);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--sel);color:var(--selt);padding:12px 20px;border-radius:99px;z-index:10;max-width:calc(100% - 32px);text-align:center}
+#demo{background:var(--warnbg);color:var(--warn);font-size:13px;padding:8px 16px;text-align:center}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+</style></head><body>
+<div id="demo" class="hide">โหมดตัวอย่าง: ยังไม่ได้ใส่ LIFF_ID / API_URL · ข้อมูลไม่ถูกบันทึกจริง</div>
+<header><div class="k">ห้องจ่ายยา OPD · โรงพยาบาลนครนายก</div><h1>แจ้งปัญหาหุ่นยนต์จ่ายยา</h1></header>
+<main>
+<div id="boot" class="state"><div class="spin" aria-hidden="true"></div><div class="k">กำลังเปิดฟอร์ม…</div></div>
+<div id="fail" class="state err hide"><div class="ic" aria-hidden="true">!</div><h2>เปิดฟอร์มไม่สำเร็จ</h2><p class="k" id="failMsg"></p><button type="button" class="b p" id="retry">ลองใหม่</button></div>
+
+<form id="f" class="hide" novalidate>
+<div class="c who"><img id="pic" alt="" class="hide"><div><div class="k">ผู้แจ้ง (จากโปรไฟล์ LINE)</div><b id="name"></b></div></div>
+<div class="c"><fieldset><legend class="req">ประเภทปัญหา</legend><div class="chips" id="types"></div></fieldset></div>
+<div class="c"><fieldset><legend class="req">เครื่องยังจ่ายยาได้ไหม?</legend><div class="chips">
+<label><input type="radio" name="impact" value="working">ยังจ่ายยาได้</label>
+<label><input type="radio" name="impact" value="stopped">จ่ายยาไม่ได้</label>
+<label><input type="radio" name="impact" value="unknown">ยังไม่ทราบ</label>
+</div></fieldset></div>
+<div class="c"><label class="l" for="note">รายละเอียด</label><textarea id="note" maxlength="1500" placeholder="เช่น ตะกร้าค้างที่ช่อง 3 ตั้งแต่ 9 โมง"></textarea></div>
+<div class="c"><div class="l">แนบรูป/วิดีโอ <span class="k">(ไม่เกิน 3 ไฟล์ · ไฟล์ละไม่เกิน 10 MB)</span></div>
+<button type="button" class="b w" id="fb">＋ ถ่ายรูป / เลือกไฟล์</button><input id="fl" type="file" accept="image/*,video/*" multiple hidden>
+<div class="k" style="margin-top:8px">หลีกเลี่ยงรูปที่เห็นชื่อหรือใบหน้าผู้ป่วย ฉลากยา หรือใบสั่งยา</div><div class="fp" id="fp"></div></div>
+<div class="k" style="text-align:center">เวลาที่แจ้งบันทึกเป็นเวลาที่กดส่ง · สถานะเริ่มต้น "ยังไม่ได้แก้ไข"</div>
+<div class="bar"><button class="b p w">ตรวจสอบก่อนส่ง</button></div>
+</form>
+
+<div id="done" class="state ok hide"><div class="ic" aria-hidden="true">✓</div><h2>บันทึกรายงานแล้ว</h2><div class="k">เลขที่รายงาน</div><div class="no" id="doneNo"></div>
+<div class="note" id="sendNote"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><button type="button" class="b p hide" id="resend">ส่งการ์ดเข้ากลุ่มอีกครั้ง</button><button type="button" class="b" id="close">ปิดหน้าต่าง</button></div></div>
+</main>
+
+<dialog id="md" aria-labelledby="mdh"><div class="c"><h2 id="mdh" style="font:700 18px/1.3 var(--sans);margin:0 0 8px">ยืนยันส่งรายงาน?</h2><div id="sum"></div>
+<div class="k" style="margin-top:10px">เมื่อกดยืนยัน ระบบจะบันทึกรายงาน แล้วส่งการ์ดเข้ากลุ่มในนามของคุณ</div>
+<div class="row2"><button type="button" class="b" id="bk">แก้ไข</button><button type="button" class="b p" id="ok">ยืนยันส่ง</button></div></div></dialog>
+<div id="toast" class="hide" role="status"></div>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
+<script>
+const LIFF_ID="2013046096-nhi19ape";  // LIFF ID จาก LINE Developers (เช่น 1651234567-AbCdEfGh)
+const API_URL="https://script.google.com/macros/s/AKfycbzc8GECUmrkQcCPqtL7TnM9fyeS0VlawMa9TRqB6rw2Ax3Yx9RTkX7hox76kCPpX_2wFg/exec";  // ลิงก์ Web app ของ Apps Script ตัวเดียวกับ index.html (ลงท้าย /exec)
+
+const $=s=>document.querySelector(s),z=x=>String(x).padStart(2,"0");
+const TH=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const IMPACT={working:"ยังจ่ายยาได้",stopped:"จ่ายยาไม่ได้",unknown:"ยังไม่ทราบ"};
+const ERR={liffauth:"ยืนยันตัวตน LINE ไม่สำเร็จ ปิดแล้วเปิดฟอร์มใหม่จากกลุ่ม",setup:"ผู้ดูแลยังไม่ได้ตั้งค่า LIFF_CHANNEL_ID ใน Apps Script",bad:"ข้อมูลไม่ครบหรือไฟล์แนบไม่รองรับ",type:"ประเภทปัญหาถูกแก้ไข กรุณาเลือกใหม่",busy:"ระบบกำลังบันทึกรายการอื่น ลองใหม่อีกครั้ง",net:"เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่",server:"บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}},del:k=>{try{sessionStorage.removeItem(k)}catch(_){}}};
+const DEMO=!LIFF_ID||!API_URL;
+let TOKEN="",NAME="",CAN_SEND=false,FL=[],loadingFiles=false,P=null,pending=null,SAVED=null;
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add("hide"),3200)}
+function view(id){["#boot","#fail","#f","#done"].forEach(s=>$(s).classList.toggle("hide",s!==id));scrollTo(0,0)}
+function fail(msg){$("#failMsg").textContent=msg;view("#fail")}
+function thaiAt(a){const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(String(a));return m?`${+m[3]} ${TH[+m[2]-1]} ${+m[1]+543} · ${m[4]} น.`:"-"}
+function nowAt(){const b=new Date(Date.now()+7*36e5);return b.toISOString().slice(0,16)}
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map((x,i)=>(i===6?(x&15|64):i===8?(x&63|128):x).toString(16).padStart(2,"0")).join("").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5");
+
+async function api(b){
+  if(DEMO)return demoApi(b);
+  try{const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...b,idToken:TOKEN})});return await r.json()}
+  catch(_){return{error:"net"}}
+}
+let demoN=0;
+async function demoApi(b){
+  await new Promise(r=>setTimeout(r,500));
+  if(b.action==="liffInit")return{ok:true,name:NAME||"ผู้ทดสอบ",types:["สายพานดัง","ไฟตู้จัดยาค้าง","จัดยาเสร็จแล้วแต่ตะกร้าไม่ดันออก","อื่น ๆ"]};
+  const r=b.report;return{ok:true,url:"https://example.netlify.app/#r="+b.requestId,report:{id:b.requestId,no:`PH-${+nowAt().slice(0,4)+543}-${String(++demoN).padStart(5,"0")}`,at:nowAt(),by:NAME||"ผู้ทดสอบ",type:r.type,impact:r.impact,note:r.note,nfiles:r.files.length}};
+}
+
+async function boot(){
+  view("#boot");$("#demo").classList.toggle("hide",!DEMO);
+  if(LIFF_ID){
+    if(!window.liff)return fail("โหลด LINE SDK ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่");
+    try{await liff.init({liffId:LIFF_ID})}catch(e){return fail("เริ่ม LIFF ไม่สำเร็จ: "+(e&&e.message||e))}
+    if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}
+    TOKEN=liff.getIDToken()||"";
+    const d=liff.getDecodedIDToken()||{};NAME=d.name||"";
+    if(d.picture){$("#pic").src=d.picture;$("#pic").classList.remove("hide")}
+    CAN_SEND=liff.isApiAvailable("sendMessages");
+    if(!TOKEN&&!DEMO)return fail("ไม่ได้รับ ID token: ผู้ดูแลต้องเปิด scope openid ใน LIFF app");
+  }
+  const j=await api({action:"liffInit"});
+  if(j.error)return fail(ERR[j.error]||"โหลดข้อมูลไม่สำเร็จ");
+  NAME=j.name||NAME||"ผู้ใช้ LINE";$("#name").textContent=NAME;
+  renderTypes(j.types||[]);restoreDraft();view("#f");
+}
+function renderTypes(types){
+  const cur=$('#types input:checked')?.value;
+  $("#types").innerHTML=types.map(t=>`<label><input type="radio" name="type" value="${esc(t)}"${t===cur?" checked":""}>${esc(t)}</label>`).join("")||'<div class="k">ยังไม่มีประเภทปัญหาในระบบ</div>';
+}
+// เก็บร่างไว้ชั่วคราว เผื่อต้องโหลดหน้าใหม่เพื่อขอ token ใหม่ (ไฟล์แนบต้องเลือกใหม่)
+function saveDraft(){ss.set("draft",JSON.stringify({type:$('#types input:checked')?.value||"",impact:document.querySelector('[name=impact]:checked')?.value||"",note:$("#note").value}))}
+function restoreDraft(){const s=ss.get("draft");if(!s)return;ss.del("draft");try{const d=JSON.parse(s);
+  document.querySelectorAll("#types input").forEach(i=>i.checked=i.value===d.type);
+  document.querySelectorAll("[name=impact]").forEach(i=>i.checked=i.value===d.impact);
+  $("#note").value=d.note||"";toast("กู้ข้อมูลที่กรอกไว้แล้ว กรุณาแนบไฟล์ใหม่ (ถ้ามี)")}catch(_){}}
+
+// ===== ไฟล์แนบ (เหมือนเว็บหลัก: ย่อรูปเป็น JPEG 1280px · วิดีโอไม่เกิน 10 MB) =====
+const MV=10e6,supported=/^(?:image\/(?:jpeg|png|webp|gif|avif|heic|heif)|video\/(?:mp4|quicktime|webm|3gpp|x-m4v|mpeg|ogg|x-msvideo))$/i;
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.onabort=no;r.readAsDataURL(f)});
+async function shrink(f){const url=URL.createObjectURL(f);try{const img=new Image();img.src=url;await img.decode();
+  const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",.78))||f}catch(_){return f}finally{URL.revokeObjectURL(url)}}
+function rf(){$("#fp").innerHTML=FL.map((x,i)=>`<div>${x.type.startsWith("image/")?`<img src="${x.url}" alt="">`:'<span class="tag">วิดีโอ</span>'}<span>${esc(x.name)} · ${(x.size/1e6).toFixed(1)} MB</span><button type="button" data-r="${i}" aria-label="ลบไฟล์ ${esc(x.name)}">×</button></div>`).join("")}
+$("#fb").onclick=()=>$("#fl").click();
+$("#fl").onchange=async e=>{
+  if(loadingFiles)return;loadingFiles=true;$("#fb").disabled=true;$("#fb").textContent="กำลังเตรียมไฟล์…";
+  try{for(const f of e.target.files){
+    if(FL.length>=3){toast("แนบได้ไม่เกิน 3 ไฟล์");break}
+    if(!supported.test(f.type)){toast("รูปแบบไฟล์นี้ยังไม่รองรับ");continue}
+    const blob=f.type.startsWith("image/")?await shrink(f):f;
+    if(!blob.size||blob.size>MV){toast("ไฟล์ต้องมีขนาดไม่เกิน 10 MB");continue}
+    FL.push({name:blob!==f?f.name.replace(/\.[^.]+$/,"")+".jpg":f.name,type:blob.type,size:blob.size,data:await b64(blob),url:URL.createObjectURL(blob)});
+  }}catch(_){toast("อ่านไฟล์ไม่สำเร็จ ลองใหม่อีกครั้ง")}
+  finally{loadingFiles=false;$("#fb").disabled=false;$("#fb").textContent="＋ ถ่ายรูป / เลือกไฟล์";e.target.value="";rf()}
+};
+$("#fp").onclick=e=>{const i=e.target.dataset.r;if(i===undefined)return;const[x]=FL.splice(+i,1);if(x)URL.revokeObjectURL(x.url);rf()};
+
+// ===== ตรวจสอบ → ยืนยัน → บันทึก → ส่งการ์ดเข้ากลุ่ม =====
+$("#f").onsubmit=e=>{
+  e.preventDefault();if(loadingFiles)return toast("กำลังเตรียมไฟล์แนบ");
+  const type=$('#types input:checked')?.value,impact=document.querySelector('[name=impact]:checked')?.value;
+  if(!type){$("#types").scrollIntoView({block:"center"});return toast("กรุณาเลือกประเภทปัญหา")}
+  if(!impact)return toast("กรุณาเลือกว่าเครื่องยังจ่ายยาได้ไหม");
+  P={type,impact,note:$("#note").value.trim(),files:FL.map(({name,type,data})=>({name,type,data}))};
+  const sig=JSON.stringify(P);if(pending?.sig!==sig)pending={id:uuid(),sig};
+  $("#sum").innerHTML=[["ผู้แจ้ง",NAME],["ประเภท",P.type],["ผลกระทบ",IMPACT[P.impact]],["รายละเอียด",P.note||"-"],["ไฟล์แนบ",FL.length?FL.length+" ไฟล์":"-"]]
+    .map(([l,v])=>`<div class="rw"><span class="k">${l}</span><span>${esc(v)}</span></div>`).join("");
+  $("#md").showModal();
+};
+$("#bk").onclick=()=>{if(!$("#ok").disabled)$("#md").close()};
+$("#md").addEventListener("cancel",e=>{if($("#ok").disabled)e.preventDefault()});
+$("#ok").onclick=async()=>{
+  const ok=$("#ok"),bk=$("#bk");ok.disabled=bk.disabled=true;ok.textContent=P.files.length?"กำลังอัปโหลดไฟล์…":"กำลังบันทึก…";
+  const j=await api({action:"liffAdd",requestId:pending.id,report:P});
+  ok.disabled=bk.disabled=false;ok.textContent="ยืนยันส่ง";
+  if(j.error){
+    if(j.error==="liffauth"&&LIFF_ID){saveDraft();toast("กำลังยืนยันตัวตนใหม่…");setTimeout(()=>location.reload(),800);return}
+    if(j.error==="type"){$("#md").close();const t=await api({action:"liffInit"});if(t.types)renderTypes(t.types)}
+    return toast(ERR[j.error]||"ส่งไม่สำเร็จ ลองใหม่อีกครั้ง");
+  }
+  if(!j.report?.no){toast("ระบบไม่ได้ส่งเลขรายงานกลับมา กรุณาตรวจสอบเวอร์ชัน Apps Script");return}
+  SAVED={report:j.report,url:j.url||""};pending=null;
+  $("#md").close();FL.forEach(x=>URL.revokeObjectURL(x.url));FL=[];rf();$("#f").reset();
+  $("#doneNo").textContent=j.report.no;view("#done");await sendCard();
+};
+
+function row(l,v,o={}){return{type:"box",layout:"baseline",spacing:"md",contents:[
+  {type:"text",text:l,size:"sm",color:"#4D6270",flex:3,wrap:true},
+  {type:"text",text:String(v||"-").slice(0,500),size:"sm",color:o.color||"#12304A",flex:6,wrap:true,weight:o.bold?"bold":"regular"}]}}
+function flexCard(r,url){
+  const rows=[row("เลขที่รายงาน",r.no,{bold:true}),row("ผู้แจ้ง",r.by),row("วันเวลา",thaiAt(r.at)),row("ประเภท",r.type),
+    row("ผลกระทบ",IMPACT[r.impact],{bold:r.impact==="stopped",color:r.impact==="stopped"?"#B42318":undefined}),row("รายละเอียด",r.note||"-")];
+  if(r.nfiles)rows.push(row("ไฟล์แนบ",r.nfiles+" ไฟล์ (ดูในเว็บ)"));
+  const bubble={type:"bubble",
+    header:{type:"box",layout:"vertical",backgroundColor:"#8CB2D5",paddingAll:"18px",spacing:"xs",contents:[
+      {type:"text",text:"แจ้งปัญหาใหม่ · หุ่นยนต์จ่ายยา",size:"sm",weight:"bold",color:"#12304A",wrap:true},
+      {type:"text",text:String(r.type||"-").slice(0,120),size:"xl",weight:"bold",color:"#12304A",wrap:true},
+      {type:"text",text:"ห้องจ่ายยา OPD · โรงพยาบาลนครนายก",size:"xs",color:"#2F5F8A",wrap:true}]},
+    body:{type:"box",layout:"vertical",spacing:"md",contents:rows}};
+  if(/^https:\/\//.test(url))bubble.footer={type:"box",layout:"vertical",contents:[
+    {type:"button",style:"primary",color:"#2F5F8A",height:"sm",action:{type:"uri",label:"ดูสถานะล่าสุด",uri:url}}]};
+  return{type:"flex",altText:`[แจ้งปัญหาใหม่] ${r.type} · ${r.no}`.slice(0,400),contents:bubble};
+}
+// ข้อความสั้นตามหลังการ์ด ให้ bot ในกลุ่มอ่านเลขรายงานแล้วตอบ "รับเรื่อง" (webhook อ่านเนื้อหาการ์ดจากผู้ใช้ไม่ได้)
+const marker=r=>`📋 แจ้งปัญหา ${r.no} · ${r.type}`.slice(0,300);
+async function sendCard(){
+  const note=$("#sendNote"),re=$("#resend");re.classList.add("hide");note.className="note";
+  if(DEMO&&!LIFF_ID){console.log("Flex card",JSON.stringify(flexCard(SAVED.report,SAVED.url),null,1));note.classList.add("warn");note.textContent="โหมดตัวอย่าง: ไม่ได้ส่งการ์ดเข้ากลุ่มจริง";return}
+  if(!CAN_SEND){note.classList.add("warn");note.textContent="รายงานถูกบันทึกแล้ว แต่ฟอร์มไม่ได้เปิดจากแชทกลุ่ม จึงส่งการ์ดเข้ากลุ่มไม่ได้ ผู้ดูแลได้รับแจ้งเตือนแล้ว";return}
+  note.textContent="กำลังส่งการ์ดเข้ากลุ่ม…";
+  try{
+    await liff.sendMessages([flexCard(SAVED.report,SAVED.url),{type:"text",text:marker(SAVED.report)}]);
+    note.classList.add("ok");note.textContent="ส่งการ์ดเข้ากลุ่มแล้ว";setTimeout(()=>{try{liff.closeWindow()}catch(_){}},1800);
+  }catch(e){
+    note.classList.add("warn");note.textContent="รายงานถูกบันทึกแล้ว แต่ส่งการ์ดเข้ากลุ่มไม่สำเร็จ ("+(e&&(e.code||e.message)||e)+")";re.classList.remove("hide");
+  }
+}
+$("#resend").onclick=sendCard;
+$("#close").onclick=()=>{if(window.liff&&LIFF_ID)try{liff.closeWindow();return}catch(_){}view("#f")};
+$("#retry").onclick=boot;
+boot();
+</script>
+</body></html>
