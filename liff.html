@@ -203,20 +203,22 @@ $("#ok").onclick=async()=>{
 
 function row(l,v,o={}){return{type:"box",layout:"baseline",spacing:"md",contents:[
   {type:"text",text:l,size:"sm",color:"#4D6270",flex:3,wrap:true},
-  {type:"text",text:String(v||"-").slice(0,500),size:"sm",color:o.color||"#12304A",flex:6,wrap:true,weight:o.bold?"bold":"regular"}]}}
+  {type:"text",text:String(v||"-").slice(0,500),size:"sm",color:o.color||"#12304A",flex:8,wrap:true,weight:o.bold?"bold":"regular"}]}}
+const shortNo=no=>{const n=parseInt(String(no).split("-").pop(),10);return isNaN(n)?String(no):String(n)};
 function flexCard(r,url){
-  const rows=[row("เลขที่รายงาน",r.no,{bold:true}),row("ผู้แจ้ง",r.by),row("วันเวลา",thaiAt(r.at)),row("ประเภท",r.type),
-    row("ผลกระทบ",IMPACT[r.impact],{bold:r.impact==="stopped",color:r.impact==="stopped"?"#B42318":undefined}),row("รายละเอียด",r.note||"-")];
-  if(r.nfiles)rows.push(row("ไฟล์แนบ",r.nfiles+" ไฟล์ (ดูในเว็บ)"));
+  const rows=[row("ผู้แจ้ง",r.by,{bold:true}),row("เวลา",thaiAt(r.at),{bold:true}),row("ปัญหา",r.type,{bold:true}),
+    row("ผลกระทบ",IMPACT[r.impact],{bold:r.impact==="stopped",color:r.impact==="stopped"?"#B42318":undefined})];
+  if(r.note)rows.push({type:"text",text:String(r.note).slice(0,500),size:"sm",color:"#4D6270",wrap:true});
+  if(r.nfiles)rows.push({type:"text",text:"📎 ไฟล์แนบ "+r.nfiles+" ไฟล์ (ดูในเว็บ)",size:"xs",color:"#4D6270",wrap:true});
   const bubble={type:"bubble",
-    header:{type:"box",layout:"vertical",backgroundColor:"#8CB2D5",paddingAll:"18px",spacing:"xs",contents:[
-      {type:"text",text:"แจ้งปัญหาใหม่ · หุ่นยนต์จ่ายยา",size:"sm",weight:"bold",color:"#12304A",wrap:true},
-      {type:"text",text:String(r.type||"-").slice(0,120),size:"xl",weight:"bold",color:"#12304A",wrap:true},
-      {type:"text",text:"ห้องจ่ายยา OPD · โรงพยาบาลนครนายก",size:"xs",color:"#2F5F8A",wrap:true}]},
+    header:{type:"box",layout:"vertical",backgroundColor:"#8CB2D5",paddingAll:"16px",contents:[
+      {type:"text",text:"🤖 แจ้งปัญหาใหม่ #"+shortNo(r.no),size:"lg",weight:"bold",color:"#12304A",wrap:true}]},
     body:{type:"box",layout:"vertical",spacing:"md",contents:rows}};
-  if(/^https:\/\//.test(url))bubble.footer={type:"box",layout:"vertical",contents:[
-    {type:"button",style:"primary",color:"#2F5F8A",height:"sm",action:{type:"uri",label:"ดูสถานะล่าสุด",uri:url}}]};
-  return{type:"flex",altText:`[แจ้งปัญหาใหม่] ${r.type} · ${r.no}`.slice(0,400),contents:bubble};
+  if(/^https:\/\//.test(url))bubble.footer={type:"box",layout:"vertical",paddingTop:"0px",contents:[
+    {type:"box",layout:"vertical",borderWidth:"1px",borderColor:"#2F5F8A",cornerRadius:"8px",paddingAll:"10px",
+      action:{type:"uri",label:"ดูสถานะล่าสุด",uri:url},
+      contents:[{type:"text",text:"ดูสถานะล่าสุด",size:"sm",weight:"bold",color:"#2F5F8A",align:"center"}]}]};
+  return{type:"flex",altText:`[แจ้งปัญหาใหม่ #${shortNo(r.no)}] ${r.type} · ${r.by||""}`.slice(0,400),contents:bubble};
 }
 // ข้อความสั้นตามหลังการ์ด ให้ bot ในกลุ่มอ่านเลขรายงานแล้วตอบ "รับเรื่อง" (webhook อ่านเนื้อหาการ์ดจากผู้ใช้ไม่ได้)
 const marker=r=>`📋 แจ้งปัญหา ${r.no} · ${r.type}`.slice(0,300);
