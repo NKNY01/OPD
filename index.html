@@ -293,7 +293,7 @@ let mem="",D={types:[],reports:[]},T=[],mode="month",P=null,V="dash";
 const S={pin:""};
 // ===== เปิดผ่าน LINE (LIFF): ใช้บัญชี LINE แทน PIN · ?v=new ฟอร์มแจ้งปัญหา · ?v=pending งานที่ค้าง · ?r=<id> เปิดรายงาน =====
 const LIFF_ID="2013046096-nhi19ape",LQ=(()=>{const q=new URLSearchParams(location.search),st=q.get("liff.state");return st?new URLSearchParams(st.replace(/^[^?]*\?/,"")):q})();
-const BUILD="w3";
+const BUILD="w4";
 const L={why:"",on:!!API_URL&&(/\bLine\//i.test(navigator.userAgent)||new URLSearchParams(location.search).has("liff.state")||LQ.has("v")||LQ.has("r")),tok:"",name:"",send:false,ready:null,loaded:false};
 let RQ=/^[\w-]+$/.test(LQ.get("r")||"")?LQ.get("r"):"";
 const auth=()=>S.pin||!L.tok?{pin:S.pin}:{idToken:L.tok};
@@ -547,8 +547,10 @@ async function liffStart(){
    const inC=liff.isInClient(),li=liff.isLoggedIn();w.push("client="+inC,"login="+li);
    if(!li){if(inC){liff.login({redirectUri:location.href});await new Promise(()=>{})}L.why=w.join(" ");return false} // เบราว์เซอร์ทั่วไป → ใช้ PIN
    L.tok=liff.getIDToken()||"";const d=liff.getDecodedIDToken()||{};L.name=String(d.name||"").slice(0,60);
-   const t=liff.getContext()?.type,av=liff.isApiAvailable("sendMessages");L.send=av&&["group","room","utou"].includes(t);
-   w.push("tok="+L.tok.length,"ctx="+t,"send="+av,"os="+liff.getOS(),"liff="+liff.getVersion());
+   // ส่งการ์ดได้เมื่อเปิดในแอป LINE จากห้องแชท/กลุ่ม (isApiAvailable("sendMessages") ใช้กับ SDK รุ่นใหม่ไม่ได้ → error)
+   let t="";try{t=(liff.getContext()||{}).type||""}catch(_){}
+   L.send=inC&&["group","room","utou","square_chat"].includes(t);
+   w.push("tok="+L.tok.length,"ctx="+t,"send="+L.send,"os="+liff.getOS(),"liff="+liff.getVersion());
    if(L.name&&!$("#by").value)$("#by").value=ls.get("by")||L.name;
  }catch(e){w.push("err="+((e&&e.code)||"")+" "+((e&&e.message)||e))}
  L.why=w.join(" ");
