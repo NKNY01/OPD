@@ -293,7 +293,7 @@ let mem="",D={types:[],reports:[]},T=[],mode="month",P=null,V="dash";
 const S={pin:""};
 // ===== เปิดผ่าน LINE (LIFF): ใช้บัญชี LINE แทน PIN · ?v=new ฟอร์มแจ้งปัญหา · ?v=pending งานที่ค้าง · ?r=<id> เปิดรายงาน =====
 const LIFF_ID="2013046096-nhi19ape",LQ=(()=>{const q=new URLSearchParams(location.search),st=q.get("liff.state");return st?new URLSearchParams(st.replace(/^[^?]*\?/,"")):q})();
-const BUILD="w4";
+const BUILD="w5";
 const L={why:"",on:!!API_URL&&(/\bLine\//i.test(navigator.userAgent)||new URLSearchParams(location.search).has("liff.state")||LQ.has("v")||LQ.has("r")),tok:"",name:"",send:false,ready:null,loaded:false};
 let RQ=/^[\w-]+$/.test(LQ.get("r")||"")?LQ.get("r"):"";
 const auth=()=>S.pin||!L.tok?{pin:S.pin}:{idToken:L.tok};
@@ -559,7 +559,6 @@ async function liffStart(){
 function lrow(l,v,o={}){return{type:"box",layout:"baseline",spacing:"md",contents:[
  {type:"text",text:l,size:"sm",color:"#4D6270",flex:3,wrap:true},
  {type:"text",text:String(v||"-").slice(0,500),size:"sm",color:o.color||"#12304A",flex:8,wrap:true,weight:o.bold?"bold":"regular"}]}}
-const shortNo=no=>{const n=parseInt(String(no).split("-").pop(),10);return isNaN(n)?String(no):String(n)};
 const thaiAt=a=>{const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(String(a));return m?`${+m[3]} ${TH[+m[2]-1]} ${+m[1]+543} · ${m[4]} น.`:"-"};
 function flexCard(r,url){
  const nf=r.nfiles??(r.files||[]).length,rows=[lrow("ผู้แจ้ง",r.by,{bold:true}),lrow("เวลา",thaiAt(r.at),{bold:true}),lrow("ปัญหา",r.type,{bold:true}),
@@ -569,13 +568,13 @@ function flexCard(r,url){
  if(nf)rows.push({type:"text",text:"📎 ไฟล์แนบ "+nf+" ไฟล์ (ดูในเว็บ)",size:"xs",color:"#4D6270",wrap:true});
  const bubble={type:"bubble",
    header:{type:"box",layout:"vertical",backgroundColor:"#8CB2D5",paddingAll:"16px",contents:[
-     {type:"text",text:"🤖 แจ้งปัญหาใหม่ #"+shortNo(r.no),size:"lg",weight:"bold",color:"#12304A",wrap:true}]},
+     {type:"text",text:"🤖 แจ้งปัญหาใหม่",size:"lg",weight:"bold",color:"#12304A",wrap:true}]},
    body:{type:"box",layout:"vertical",spacing:"md",contents:rows}};
  if(/^https:\/\//.test(url))bubble.footer={type:"box",layout:"vertical",paddingTop:"0px",contents:[
    {type:"box",layout:"vertical",borderWidth:"1px",borderColor:"#2F5F8A",cornerRadius:"8px",paddingAll:"10px",
      action:{type:"uri",label:"ดูสถานะล่าสุด",uri:url},
      contents:[{type:"text",text:"ดูสถานะล่าสุด",size:"sm",weight:"bold",color:"#2F5F8A",align:"center"}]}]};
- return{type:"flex",altText:`[แจ้งปัญหาใหม่ #${shortNo(r.no)}] ${r.type} · ${r.by||""}`.slice(0,400),contents:bubble};
+ return{type:"flex",altText:`[แจ้งปัญหาใหม่] ${r.type} · ${r.by||""}`.slice(0,400),contents:bubble};
 }
 // ข้อความสั้นตามหลังการ์ด ให้ bot อ่านเลขรายงานแล้วตอบ "รับเรื่อง" (webhook อ่านการ์ดที่ผู้ใช้ส่งไม่ได้)
 const marker=r=>`📋 แจ้งปัญหา ${r.no} · ${r.type}`.slice(0,300);
